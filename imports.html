@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Catalog | CMO Imports</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore the CMO Imports catalog of premium consumer and commercial imported goods, including Grade-A vehicles, computing equipment, and home appliances.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER SECTION -->
+  <section class="relative h-[400px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=2070&auto=format&fit=crop" alt="Imported Goods" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/30"></div>
+    </div>
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-16 text-white reveal-up">
+      <span class="text-accent font-bold text-xs uppercase tracking-widest block mb-3">Consumer & Commercial Imports</span>
+      <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Imported Global Goods</h1>
+      <p class="text-white/80 max-w-2xl text-base leading-relaxed">
+        Sourcing premium vehicles, laptops, and home appliances globally, cleared and delivered directly to the Nigerian domestic market.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-slate-500 flex gap-2 items-center">
+    <a href="index.html" class="hover:text-primary hover-lift inline-block">Home</a>
+    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+    <span class="text-primary font-medium">Import Catalog</span>
+  </div>
+
+  <!-- IMPORT CATALOG SECTION -->
+  <section class="py-16 max-w-7xl mx-auto px-6 md:px-12">
+    <div id="import" class="scroll-mt-32 mb-12">
+      <div class="mb-12 border-l-4 border-accent pl-4">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-1">Import Catalog</span>
+        <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-primary">Imported Consumer & Commercial Goods</h2>
+        <p class="text-slate-600 text-sm mt-2 max-w-3xl">Premium global items procured, cleared, and delivered directly to the Nigerian domestic market. Every shipment is fully compliant and duty-paid.</p>
+      </div>
+      
+      <!-- Import Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-grid">
+        
+        <!-- Product 1: Toyota Camry -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=600&auto=format&fit=crop" alt="Toyota Camry" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Automotive</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Toyota Camry 2022</h3>
+              <p class="text-xs text-slate-500 mb-4">Foreign Used (Tokunbo) - Grade A</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦18,500,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $24,000 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 2.5L 4-Cylinder Engine</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Automatic Transmission</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Smart Key & Reverse Camera</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=toyota-camry" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 2: Lexus RX 350 -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/lexus_rx350.png" alt="Lexus RX 350" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Automotive</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Lexus RX 350 2021</h3>
+              <p class="text-xs text-slate-500 mb-4">Foreign Used SUV - F-Sport Edition</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦28,000,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $36,000 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 3.5L V6 Engine AWD</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Premium Leather Interior</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Panoramic Roof & Navigation</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=lexus-rx350" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 3: MacBook Pro M3 -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop" alt="MacBook Pro" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Computing</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">MacBook Pro 16" M3</h3>
+              <p class="text-xs text-slate-500 mb-4">Brand New Factory Sealed - Apple US</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Retail Import Price</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦1,850,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $2,400 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> M3 Max Chip (16-Core CPU)</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 48GB RAM / 1TB Superfast SSD</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 16.2" Liquid Retina XDR Display</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=macbook-pro" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 4: Dell XPS 15 -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=600&auto=format&fit=crop" alt="Dell XPS 15" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Computing</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Dell XPS 15 OLED</h3>
+              <p class="text-xs text-slate-500 mb-4">Brand New Factory Sealed - Dell US</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Retail Import Price</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦1,400,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $1,800 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Intel Core i9 13th Gen</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 32GB DDR5 RAM / 1TB SSD</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 3.5K OLED Touch Display</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=dell-xps" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 5: Samsung Smart Fridge -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/samsung_fridge.png" alt="Refrigerator" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Home Appliance</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Samsung Double-Door Fridge</h3>
+              <p class="text-xs text-slate-500 mb-4">Smart Family Hub Refrigerator</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦1,200,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $1,500 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 22 cu. ft. Storage Capacity</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Smart View Display & Wi-Fi</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Triple Cooling System</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=samsung-fridge" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 6: LG Washing Machine -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=600&auto=format&fit=crop" alt="Washing Machine" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Home Appliance</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">LG Front-Load Washer</h3>
+              <p class="text-xs text-slate-500 mb-4">AI Direct Drive Washer & Dryer Combo</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦650,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $850 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 10.5kg Wash / 7kg Dry Capacity</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Smart Diagnosis & Steam Cycle</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Inverter Direct Drive Engine</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=lg-washer" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 7: Panasonic Air Conditioner -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/panasonic_ac.jpg" alt="Air Conditioner" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Home Appliance</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Panasonic Split A/C</h3>
+              <p class="text-xs text-slate-500 mb-4">Inverter Air Conditioner with Nanoe-G</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦450,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $580 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> 1.5 HP Inverter Engine</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Nanoe-G Air Purification</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Eco-Friendly R32 Refrigerant</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=panasonic-ac" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 8: Sony Bravia Smart TV -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=600&auto=format&fit=crop" alt="Smart TV" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Home Appliance</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Sony Bravia 65" TV</h3>
+              <p class="text-xs text-slate-500 mb-4">4K Ultra HD Smart HDR LED TV</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Estimated Landing Cost</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦750,000</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $980 USD</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Cognitive Processor XR</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Google TV Smart System</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Dolby Vision & Atmos Audio</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=sony-tv" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Import Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-24 bg-[#F1F3F5]/40 border-t border-slate-200/50">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16 reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Common Questions</span>
+        <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-primary">Import FAQs</h2>
+        <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="space-y-6 reveal-up">
+        <!-- FAQ 1 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">What is required to process a Form M for custom clearing?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            To open Form M, you require a Proforma Invoice, a valid Insurance Certificate for the cargo, a Regulatory Certificate (like SONCAP for manufactured items, or NAFDAC where applicable), and registration on the single-window customs platform.
+          </p>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">What is the average transit time for ocean cargo from Asia to Nigeria?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Ocean transit from major Chinese sea hubs (Shenzhen, Shanghai, Ningbo) to Lagos ports (Apapa/Tin Can) is typically between 35 to 45 days, depending on sea conditions and transshipment stops.
+          </p>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">How do you verify the quality of your imported goods?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            All our imported cars undergo thorough mechanical checks and diagnostics, while computing equipment and home appliances are sourced directly from authorized brand distributors to guarantee authenticity and performance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-primary text-white text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 relative z-10 reveal-up">
+      <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-6">Looking for Specific Imported Inventory?</h2>
+      <p class="text-white/60 text-sm md:text-base leading-relaxed mb-10 max-w-xl mx-auto">
+        Whether you are a corporate entity looking to acquire a fleet of premium vehicles or specific smart appliance inventory for your retail outlet, our trade desk is ready to assist.
+      </p>
+      <a href="contact.html" class="btn-premium bg-accent text-primary font-bold px-8 py-4 rounded-xl">
+        Contact Our Offices
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

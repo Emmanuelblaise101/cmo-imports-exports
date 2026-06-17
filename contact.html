@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | CMO Imports</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Get in touch with CMO Imports. Reach out to our Lagos headquarters or contact our trade desk team via email, phone, or WhatsApp.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER SECTION -->
+  <section class="relative h-[400px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?q=80&w=2071&auto=format&fit=crop" alt="Customer Service" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/30"></div>
+    </div>
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-16 text-white reveal-up">
+      <span class="text-accent font-bold text-xs uppercase tracking-widest block mb-3">Get In Touch</span>
+      <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Let's Connect</h1>
+      <p class="text-white/80 max-w-2xl text-base leading-relaxed">
+        Our trade desk representatives are online to answer inquiries about product inventory, commodity exporting, and custom clearing compliance.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-slate-500 flex gap-2 items-center">
+    <a href="index.html" class="hover:text-primary hover-lift inline-block">Home</a>
+    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+    <span class="text-primary font-medium">Contact</span>
+  </div>
+
+  <!-- CONTACT LAYOUT SECTION -->
+  <section class="py-12 max-w-7xl mx-auto px-6 md:px-12 mb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Contact Form Box -->
+      <div class="lg:col-span-7 bg-white p-8 md:p-12 rounded-3xl border border-slate-200/50 shadow-sm reveal-up">
+        <h2 class="font-heading text-2xl font-bold text-primary mb-2">Send Us a Message</h2>
+        <p class="text-slate-500 text-xs mb-8">We will review your inquiry and connect within 2 hours during normal business operations.</p>
+        
+        <form id="contact-inquiry-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Full Name</label>
+              <input type="text" id="cnt-name" placeholder="John Doe" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" required>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Email Address</label>
+              <input type="email" id="cnt-email" placeholder="john@company.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Phone Number</label>
+              <input type="tel" id="cnt-phone" placeholder="+234..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" required>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Service Category</label>
+              <select id="cnt-service" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                <option value="vehicle-import">Vehicle Importation</option>
+                <option value="appliance-import">Electronics & Appliances Importation</option>
+                <option value="crop-export">Agricultural Crop Exportation</option>
+                <option value="textile-export">Textiles Exportation</option>
+                <option value="general">General Inquiries</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Message Description</label>
+            <textarea id="cnt-message" placeholder="Provide details about the vehicles, appliances, or crops you are interested in purchasing or exporting..." rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm resize-none" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-premium w-full text-center bg-primary text-white py-4 rounded-xl font-bold text-sm shadow-md">
+            Submit Inquiry
+            <span class="btn-hover-bg bg-secondary"></span>
+          </button>
+        </form>
+
+        <div id="contact-success-alert" class="hidden mt-6 bg-green-50 border border-green-200 text-green-700 px-6 py-4 rounded-2xl text-sm font-medium flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600 shrink-0"></i>
+          <span>Thank you! Your message has been sent successfully. Our trade specialists will contact you shortly.</span>
+        </div>
+      </div>
+
+      <!-- Contact Details Side Column -->
+      <div class="lg:col-span-5 space-y-8 reveal-up">
+        
+        <!-- Live WhatsApp Desk Card -->
+        <div class="bg-primary text-white p-8 rounded-3xl border border-white/5 shadow-lg relative overflow-hidden group">
+          <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:scale-110 transition-transform duration-500">
+            <i data-lucide="message-square" class="w-48 h-48"></i>
+          </div>
+          
+          <span class="bg-accent/20 text-accent text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded mb-4 inline-block">Direct Support</span>
+          <h3 class="font-heading text-2xl font-bold mb-2">WhatsApp Live Chat</h3>
+          <p class="text-white/60 text-xs mb-6">Skip forms and talk directly with our clearing compliance officers via WhatsApp.</p>
+          
+          <a href="https://wa.me/2348031234567" target="_blank" class="btn-premium bg-[#25D366] hover:shadow-xl text-white font-bold px-6 py-3 rounded-xl text-sm flex items-center gap-2 max-w-xs justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Chat with Compliance Desk
+            <span class="btn-hover-bg bg-[#128C7E]"></span>
+          </a>
+        </div>
+
+        <!-- Headquarters Details -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/50 shadow-sm space-y-6">
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-sm text-primary mb-1">Lagos Headquarters</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                CMO Plaza, Apapa Road near Terminal Entrance,<br>
+                Apapa, Lagos, Nigeria.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary shrink-0">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-sm text-primary mb-1">Phone Line</h4>
+              <p class="text-xs text-slate-500">+234 803 123 4567</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary shrink-0">
+              <i data-lucide="mail-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-sm text-primary mb-1">General Inquiries Email</h4>
+              <p class="text-xs text-slate-500">info@cmo-imports.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Graphics Container -->
+        <div class="relative w-full h-[220px] rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center">
+          <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop');"></div>
+          <div class="relative z-10 text-center p-6 bg-white/90 backdrop-blur-sm rounded-2xl max-w-xs border border-slate-200">
+            <i data-lucide="map" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+            <h4 class="font-heading font-bold text-xs text-primary mb-1">Lagos Custom Hub map</h4>
+            <p class="text-[10px] text-slate-500">Coordinates: 6.4449° N, 3.3644° E</p>
+            <a href="https://maps.google.com/?q=Apapa,Lagos,Nigeria" target="_blank" class="inline-block mt-3 text-[11px] text-accent font-bold hover:underline">Open on Google Maps</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    lucide.createIcons();
+
+    // Client-side Contact Form Feedback
+    const contactForm = document.getElementById('contact-inquiry-form');
+    const successAlert = document.getElementById('contact-success-alert');
+
+    if (contactForm && successAlert) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Hide previous success status
+        successAlert.classList.add('hidden');
+
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Submitting Inquiry...';
+
+        setTimeout(() => {
+          contactForm.reset();
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          
+          // Show success message and scroll to it
+          successAlert.classList.remove('hidden');
+          successAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

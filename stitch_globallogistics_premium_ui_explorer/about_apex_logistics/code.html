@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e4e2e5",
+                    "tertiary": "#150500",
+                    "surface-container-low": "#f5f3f7",
+                    "on-secondary-fixed": "#410002",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#db322f",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#44464e",
+                    "outline-variant": "#c5c6cf",
+                    "on-tertiary-fixed-variant": "#673c1e",
+                    "surface-bright": "#fbf8fc",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f8b992",
+                    "on-primary-fixed": "#041a3f",
+                    "on-background": "#1b1b1e",
+                    "surface-variant": "#e4e2e5",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb4ac",
+                    "surface-bright": "#fbf8fc",
+                    "surface-dim": "#dbd9dd",
+                    "on-primary-fixed-variant": "#34466d",
+                    "on-primary-container": "#7687b2",
+                    "on-error-container": "#93000a",
+                    "background": "#fbf8fc",
+                    "on-secondary-fixed-variant": "#93000d",
+                    "tertiary-fixed": "#ffdbc7",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-high": "#e9e7eb",
+                    "surface-container": "#efedf1",
+                    "surface": "#fbf8fc",
+                    "tertiary-container": "#391700",
+                    "inverse-primary": "#b4c6f4",
+                    "primary": "#00081e",
+                    "on-tertiary-fixed": "#311300",
+                    "inverse-surface": "#303033",
+                    "secondary-fixed": "#ffdad6",
+                    "on-surface": "#1b1b1e",
+                    "secondary": "#b7131a",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0a1f44",
+                    "outline": "#75777f",
+                    "on-tertiary-container": "#b37c59",
+                    "surface-tint": "#4c5e86",
+                    "primary-fixed": "#d9e2ff",
+                    "inverse-on-surface": "#f2f0f4",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#b4c6f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "section-gap": "96px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 8, 30, 0.6), rgba(0, 8, 30, 0.6));
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary selection:text-white">
+<!-- TopNavBar -->
+<nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">Global Logistics</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Home</a>
+<a class="font-label-md text-label-md text-secondary font-bold border-b-2 border-secondary pb-1" href="#">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Import</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Export</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Contact</a>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-lg">
+                Request Quote
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-[614px] min-h-[500px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Global Logistics Hub" class="w-full h-full object-cover" data-alt="A wide cinematic shot of a massive global logistics hub at twilight. Enormous container ships are docked alongside high-tech automated cranes in a deep navy and industrial grey palette. Dramatic lighting highlights the vast scale and efficiency of the operation, with sharp red accents from safety equipment providing a professional corporate contrast. The atmosphere is powerful, organized, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9omt5uXD6iL75Tf2talax-S3MIM9Bswry7MLlxq6ygro3Hb_-UCRAABBCFd-PNVnwyD1zsvZs6NU7DrQZ9oRp5IUUbIo4F1or_ro108-ub1_BVGdSOwjUbUD2arcsGeAI6Z5A7W7nouMJsjnR2qSPq1C4DKghr0PiY3KMZYTb02hSQ4WH2TQFhDag0q2VWy1qdZemW8_7-GkwsPeqvpEmJgo_0E_ECiPefYmrclP8QX79WslemSVHQhQcy6EO0DLMGiIRZXHOgw"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto">
+<div class="max-w-2xl scroll-reveal">
+<h1 class="font-display-lg text-display-lg text-white mb-6">Our Story</h1>
+<p class="font-body-lg text-body-lg text-white/90 leading-relaxed">
+                    Decades of precision, reliability, and global connection. We don't just move cargo; we power the international commerce that drives the world forward.
+                </p>
+</div>
+</div>
+</header>
+<!-- Mission & Vision Section -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="scroll-reveal">
+<span class="text-secondary font-label-sm text-label-sm tracking-widest uppercase mb-4 block">Our Purpose</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-8">Mission &amp; Vision</h2>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<div class="bg-primary-container p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">The Mission</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">To provide seamless, technology-driven logistics solutions that eliminate borders and simplify the complexities of global trade for businesses of all sizes.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="bg-secondary-fixed p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">The Vision</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">To be the world's most trusted logistics partner, setting the gold standard for sustainability, speed, and absolute operational transparency by 2030.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative scroll-reveal">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Logistics Center" class="w-full h-full object-cover" data-alt="A clean, professional photograph of a modern logistics control center. High-resolution screens display global maps and data analytics in blue and white tones. Professional staff in corporate attire work in a bright, minimalist environment. The image uses a shallow depth of field to focus on the technology and human expertise, conveying a sense of controlled momentum and corporate reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-white p-8 rounded-xl shadow-xl border-l-4 border-secondary max-w-xs hidden lg:block">
+<p class="font-display-lg text-[48px] text-primary font-extrabold mb-1">99.8%</p>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">On-Time Global Delivery</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Company History Timeline -->
+<section class="py-section-gap bg-surface-container">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary">A Legacy of Excellence</h2>
+<div class="w-24 h-1 bg-secondary mx-auto mt-4"></div>
+</div>
+<div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-outline-variant">
+<!-- 1994 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-white shadow-sm border-t-2 border-primary">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<div class="font-bold text-primary">1994</div>
+</div>
+<div class="font-headline-md text-headline-md text-primary mb-2">The Foundation</div>
+<p class="text-on-surface-variant font-body-md">Founded in a small port office in Rotterdam with a single truck and a vision to connect Europe's heartland.</p>
+</div>
+</div>
+<!-- 2005 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-secondary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-white shadow-sm border-t-2 border-secondary">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<div class="font-bold text-secondary">2005</div>
+</div>
+<div class="font-headline-md text-headline-md text-primary mb-2">Going Global</div>
+<p class="text-on-surface-variant font-body-md">Expanded operations to North America and Asia, opening regional hubs in New York and Singapore.</p>
+</div>
+</div>
+<!-- 2018 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group scroll-reveal">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-white shadow-sm border-t-2 border-primary">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<div class="font-bold text-primary">2018</div>
+</div>
+<div class="font-headline-md text-headline-md text-primary mb-2">Digital Transformation</div>
+<p class="text-on-surface-variant font-body-md">Launched our proprietary AI-driven tracking system, providing real-time transparency across all shipping routes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leadership Grid -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16 scroll-reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center">Meet Our Leadership</h2>
+<p class="text-center text-on-surface-variant mt-4 max-w-2xl mx-auto font-body-md">Guided by decades of industry experience and a passion for innovation.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Leader 1 -->
+<div class="group scroll-reveal">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-6 shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
+<img alt="CEO" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional studio portrait of a senior male executive in a sharp navy suit. He has a confident, welcoming expression. The lighting is soft and corporate, with a clean light grey background that matches the UI aesthetic. The overall mood is authoritative and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ"/>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Marcus Thorne</h3>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Chief Executive Officer</p>
+</div>
+<!-- Leader 2 -->
+<div class="group scroll-reveal">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-6 shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
+<img alt="COO" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional studio headshot of a female executive with an approachable smile. She is wearing a professional charcoal blazer. The background is a minimalist office setting with high-key lighting. The visual style is consistent with a modern, high-end corporate brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACB9Mt2XZ7gSxzpe5DcMZPhFPFo_N6wJEpTzLr7DmVcs6sunN2aEEYtemKEtcwTPjvC4GR12fg6jBroVativMjsTDMZllUIqxEchEqHByxRLfQRA2_RGpgCxk_ZGEKSI05ptIqSh8b9S6kmv76FvIpzFE-pDOuyayCMAEEtrIrV0Ljskty6eYtf1tK5LyTw-SmyY3KvP5q27MJ3fMlihwMJj1QyN4Klmb2zaY3Xta3UcnuScjuzeiXn8062REh5B4YDPi2moiV-g"/>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Elena Rodriguez</h3>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Chief Operations Officer</p>
+</div>
+<!-- Leader 3 -->
+<div class="group scroll-reveal">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-6 shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
+<img alt="CTO" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Modern professional portrait of a male tech executive. He is wearing a minimalist dark shirt, looking directly into the camera with a look of innovative intelligence. The lighting is crisp, highlighting his features against a subtle textured grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ"/>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">David Chen</h3>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Chief Technology Officer</p>
+</div>
+<!-- Leader 4 -->
+<div class="group scroll-reveal">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-6 shadow-md transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
+<img alt="CFO" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional studio portrait of a female finance executive. She is wearing a professional light blue dress shirt and has a neutral, competent expression. The photo is well-lit with professional key lighting, reflecting a high-quality agency aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwvFzD8FiHlkgoSXKinmirBDxbMLYofbXjhxRGBsrv21BXsSgohPpZImNwjC176HMcw1rnpXkpd3r53GEVtB2AkuXQL5q6smy0z6hMAAfC1MSkpK5GpSonr1ror2DiwJen8gjpFvWL5lc7wBUtGplmZnxPNchLn_h1u_-F4HliimFRCsGenCifoiHbFCtK3vA2TuTtI4TIH28tiJFMhLxp0d2GQN82cdId_zvqJdUtLWcqcLdFZ-cMUqkb94LRASEbPN7Ft4m2uw"/>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Sarah Jenkins</h3>
+<p class="text-secondary font-label-md text-label-md uppercase tracking-wider">Chief Financial Officer</p>
+</div>
+</div>
+</section>
+<!-- Global Network Section -->
+<section class="py-section-gap bg-primary text-white overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="scroll-reveal">
+<h2 class="font-headline-lg text-headline-lg mb-6">Our Global Reach</h2>
+<p class="font-body-lg text-body-lg text-white/80 mb-12">With strategically positioned hubs across six continents, we ensure your cargo moves through the most efficient global corridors possible.</p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<p class="font-display-lg text-[40px] font-extrabold text-secondary-fixed-dim">150+</p>
+<p class="font-label-md text-label-md text-white/60 uppercase tracking-widest">Global Offices</p>
+</div>
+<div>
+<p class="font-display-lg text-[40px] font-extrabold text-secondary-fixed-dim">220+</p>
+<p class="font-label-md text-label-md text-white/60 uppercase tracking-widest">Countries Served</p>
+</div>
+<div>
+<p class="font-display-lg text-[40px] font-extrabold text-secondary-fixed-dim">12M+</p>
+<p class="font-label-md text-label-md text-white/60 uppercase tracking-widest">Annual Shipments</p>
+</div>
+<div>
+<p class="font-display-lg text-[40px] font-extrabold text-secondary-fixed-dim">24/7</p>
+<p class="font-label-md text-label-md text-white/60 uppercase tracking-widest">Global Support</p>
+</div>
+</div>
+</div>
+<div class="relative scroll-reveal">
+<div class="aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+<img alt="Global Network Map" class="w-full h-full object-cover opacity-80" data-alt="An abstract, stylized digital map of the world showing glowing interconnecting flight and shipping routes in vibrant red and white against a deep navy blue background. The lines represent high-speed logistics networks and data flow, conveying global connectivity and modern infrastructure in a clean, professional tech-focused style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ"/>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary pt-24 pb-12">
+<div class="w-full px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md font-bold text-on-primary mb-6">Global Logistics</div>
+<p class="text-on-primary/70 font-body-md mb-8">Redefining global commerce through innovative logistics solutions and uncompromising reliability.</p>
+</div>
+<div>
+<h4 class="text-white font-headline-sm text-headline-sm mb-6">Company</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Our History</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Leadership</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Careers</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Newsroom</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-headline-sm text-headline-sm mb-6">Services</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Ocean Freight</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Air Logistics</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Supply Chain</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Warehousing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-headline-sm text-headline-sm mb-6">Support</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Carrier Portal</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Tracking</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary/70 hover:text-tertiary-fixed-dim transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="w-full px-margin-desktop max-w-container-max mx-auto mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-primary/50 text-body-md">© 2024 Global Logistics Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-on-primary/50 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-primary/50 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-on-primary/50 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Interaction
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Smooth Button Feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

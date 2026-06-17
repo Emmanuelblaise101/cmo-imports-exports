@@ -1,0 +1,318 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Export Services | Global Logistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .asymmetric-shape {
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e4e2e5",
+            "tertiary": "#150500",
+            "surface-container-low": "#f5f3f7",
+            "on-secondary-fixed": "#410002",
+            "on-primary": "#ffffff",
+            "secondary-container": "#db322f",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#44464e",
+            "outline-variant": "#c5c6cf",
+            "on-tertiary-fixed-variant": "#673c1e",
+            "surface-bright": "#fbf8fc",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#f8b992",
+            "on-primary-fixed": "#041a3f",
+            "on-background": "#1b1b1e",
+            "surface-variant": "#e4e2e5",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ac",
+            "surface-dim": "#dbd9dd",
+            "on-primary-fixed-variant": "#34466d",
+            "on-primary-container": "#7687b2",
+            "on-error-container": "#93000a",
+            "background": "#fbf8fc",
+            "on-secondary-fixed-variant": "#93000d",
+            "tertiary-fixed": "#ffdbc7",
+            "on-secondary-container": "#fffbff",
+            "surface-container-high": "#e9e7eb",
+            "surface-container": "#efedf1",
+            "surface": "#fbf8fc",
+            "tertiary-container": "#391700",
+            "inverse-primary": "#b4c6f4",
+            "primary": "#00081e",
+            "on-tertiary-fixed": "#311300",
+            "inverse-surface": "#303033",
+            "secondary-fixed": "#ffdad6",
+            "on-surface": "#1b1b1e",
+            "secondary": "#b7131a",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#0a1f44",
+            "outline": "#75777f",
+            "on-tertiary-container": "#b37c59",
+            "surface-tint": "#4c5e86",
+            "primary-fixed": "#d9e2ff",
+            "inverse-on-surface": "#f2f0f4",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#b4c6f4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "48px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "base": "8px",
+            "section-gap": "96px"
+          },
+          "fontFamily": {
+            "label-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar Component -->
+<header class="bg-white/90 backdrop-blur-md dark:bg-primary/90 docked full-width top-0 sticky z-50 shadow-sm border-b border-outline-variant/30">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">CMO Logistics</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Import</a>
+<a class="font-label-md text-label-md text-secondary font-bold border-b-2 border-secondary pb-1" href="#">Export</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Contact</a>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-sm">
+        Request Quote
+      </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[819px] min-h-[600px] flex items-center overflow-hidden bg-primary">
+<div class="absolute inset-0 z-0 transition-all duration-700 opacity-100 translate-y-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="A massive cargo ship docked at a high-tech shipping port during a cinematic dusk, with golden and purple light reflecting off the water. The scene is captured in a professional, corporate photography style with deep navy shadows and sharp white highlights. The atmosphere is powerful and efficient, showcasing global trade scale." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbB2TIBMka2nnGvBU2raX0KqbRFAatzs5L0df-vi7FpREanwjxW8Sg3M9gJ3OviFLH4TyDYXsTXdKqfUekDRsLv4gBqA70GOwsnEgh7SE4ZOIXcGe6Dfx4_xHzse4p0EeQ4RaQ8YuERXcYxYMXs5TTX7SJEAMuBdY13B_aUTnOnlQYix9HSebqDVEGBneMe5zfR87d9BondpgM3CBhP9FQrj5uS54jepnWQ-L86ybwaGgUNrve2Y3FhyXDdda7MofIwcb5iezsdA">
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 w-full transition-all duration-700 opacity-100 translate-y-0">
+<div class="max-w-2xl">
+<span class="inline-block px-4 py-1 bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest rounded-full mb-6">Expert Forwarding</span>
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6">Take Your Business Global</h1>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-10 max-w-lg">
+            Streamline your international trade with our comprehensive export solutions. From regulatory compliance to worldwide distribution, we manage the complexities so you can focus on growth.
+          </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-headline-md text-headline-md hover:opacity-90 transition-all active:scale-95">Consult an Expert</button>
+<button class="border-2 border-white text-white px-8 py-4 rounded-lg font-headline-md text-headline-md hover:bg-white/10 transition-all">Track Shipment</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16 transition-all duration-700 opacity-100 translate-y-0">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Core Export Solutions</h2>
+<div class="w-20 h-1.5 bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter transition-all duration-700 opacity-100 translate-y-0">
+<!-- Worldwide Distribution -->
+<div class="md:col-span-8 bg-white p-10 rounded-xl shadow-sm hover:shadow-lg transition-all border-l-4 border-secondary group relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">public</span>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-4">Worldwide Distribution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mb-6">
+              Leverage our multimodal network covering 180+ countries. We synchronize air, sea, and land transport to ensure your cargo arrives on schedule, every time.
+            </p>
+<ul class="grid grid-cols-2 gap-4 text-on-surface-variant font-label-md">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary scale-75" data-weight="fill">check_circle</span> Express Air Freight</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary scale-75" data-weight="fill">check_circle</span> LCL &amp; FCL Ocean Shipping</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary scale-75" data-weight="fill">check_circle</span> Real-time Hub Tracking</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary scale-75" data-weight="fill">check_circle</span> Cross-border Logistics</li>
+</ul>
+</div>
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-5 group-hover:opacity-10 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A modern cargo plane taking off at dusk, silhouetted against a deep indigo sky with streaks of orange. Professional photography style focusing on the power and scale of international aviation logistics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ">
+</div>
+</div>
+<!-- Export Licensing -->
+<div class="md:col-span-4 bg-primary text-on-primary p-10 rounded-xl shadow-sm hover:shadow-lg transition-all relative overflow-hidden group">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-5xl mb-6">verified_user</span>
+<h3 class="font-headline-md text-headline-md mb-4">Export Compliance</h3>
+<p class="font-body-md text-body-md text-white/70 mb-8">
+            Navigate the complexities of international trade laws with our dedicated compliance team. We handle licensing, documentation, and regulatory hurdles.
+          </p>
+<a class="inline-flex items-center gap-2 text-secondary font-bold group-hover:translate-x-2 transition-transform" href="#">
+            View Credentials <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<!-- Cargo Insurance -->
+<div class="md:col-span-4 bg-surface-container p-10 rounded-xl shadow-sm border border-outline-variant/30 hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">security</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Cargo Insurance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            End-to-end protection for your valuable goods. We provide comprehensive coverage against theft, damage, and transit delays.
+          </p>
+<div class="mt-6 pt-6 border-t border-outline-variant/50">
+<span class="font-label-sm text-label-sm uppercase text-secondary">A+ Rated Coverage</span>
+</div>
+</div>
+<!-- Packaging Solutions -->
+<div class="md:col-span-8 bg-white p-10 rounded-xl shadow-sm hover:shadow-lg transition-all flex flex-col md:flex-row gap-8 items-center border border-outline-variant/20">
+<div class="flex-1">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">inventory_2</span>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-4">Advanced Packaging</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Industrial-grade packaging solutions designed for the rigors of international shipping. From temperature control to hazardous materials handling.
+            </p>
+<button class="border-2 border-primary text-primary px-6 py-2 rounded-lg font-label-md hover:bg-primary hover:text-white transition-all">Explore Materials</button>
+</div>
+<div class="w-full md:w-1/3 aspect-video md:aspect-square rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of high-quality industrial shipping containers and expertly packed wooden crates in a bright, clean warehouse environment. Soft morning light, professional commercial aesthetic with a focus on precision and order." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkfBfzi3AV8FUq7T1dnkozUAfpvjAS5HH3aKoNJvUwdrT8VFf5tlu6nTr81gK3tzvu8gqlSNsXwQA-HUjlTjrwAsWUR-TvO49cymOgpJda8EkmHr4xYXPgi39l7JqNJlaeHeU0yxXSLzjxS72_AVeWVE2PL12QFgadChS-azp__YgEIy1qzA3rbaTgLprDEEdstEfUj0mTaLuGiwrL4zvpC_J8Kw4LPSxxGh2xhXQFPqfuMhoPBd9pv3VW4q2yD4V0q0JcnMhvyQ">
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-primary py-24">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-gutter text-center transition-all duration-700 opacity-100 translate-y-0">
+<div>
+<div class="font-display-lg text-display-lg text-secondary mb-2">99.8%</div>
+<div class="font-label-md text-label-md text-on-primary/60 uppercase">On-Time Delivery</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-secondary mb-2">180+</div>
+<div class="font-label-md text-label-md text-on-primary/60 uppercase">Countries Covered</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-secondary mb-2">24/7</div>
+<div class="font-label-md text-label-md text-on-primary/60 uppercase">Global Support</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-secondary mb-2">15k</div>
+<div class="font-label-md text-label-md text-on-primary/60 uppercase">Verified Clients</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="relative py-section-gap overflow-hidden">
+<div class="absolute inset-0 z-0 transition-all duration-700 opacity-100 translate-y-0">
+<img class="w-full h-full object-cover grayscale opacity-20" data-alt="High-speed night photography of a logistics hub with long-exposure light trails from trucks and cranes. The primary color palette is navy blue with vibrant red and yellow light streaks, creating a sense of constant movement and 24/7 global operation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwwpDg0FG7jpHqaghVBfqDG3zGm9Te0O3JFm140HOalXf5tIUgqahJxtbWWpz4n4pdy6yTJo5OWS1xndET64NEZa_Hn_h40QMJiBuGavAV4G96qgh8mIEJFHO_6tNYPAHHyT6JssKdJRNb6gQXM07BQd4BOjmgl4aSqrxfKs4N0k6ELEn_jqA7wN_Cy8H68VGhqOETfOSlsytVRY8dnKugdVKgNXMfd6Zw4v7OMQCBXXidd2eAqOLmSOEg0JNN6mK8mCnH85CQ">
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 transition-all duration-700 opacity-100 translate-y-0">
+<div class="bg-white p-12 md:p-20 rounded-2xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 border border-outline-variant/10">
+<div class="flex-1 text-center md:text-left">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Ready to expand your horizon?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-0">Our expert consultants are standing by to design your custom global distribution strategy.</p>
+</div>
+<div class="flex flex-col gap-4 min-w-[280px]">
+<button class="bg-secondary text-on-secondary px-10 py-5 rounded-xl font-headline-md text-headline-md shadow-xl hover:-translate-y-1 transition-all active:scale-95">Consult an Expert</button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant">Response within 1 business hour.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-primary dark:bg-surface-container-highest w-full px-margin-desktop py-section-gap max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="flex flex-col gap-6">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">CMO Logistics</span>
+<p class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant">
+        Setting the standard in international freight and compliance for over three decades. Precision at every mile.
+      </p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-md text-label-md text-secondary font-bold">Solutions</span>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Importing</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Exporting</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Compliance</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Warehousing</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-md text-label-md text-secondary font-bold">Quick Links</span>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Carrier Portal</a>
+<a class="font-body-md text-body-md text-on-primary/70 dark:text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors" href="#">Tracking</a>
+</div>
+<div class="flex flex-col gap-6">
+<span class="font-label-md text-label-md text-secondary font-bold">Get In Touch</span>
+<div class="flex items-center gap-2 text-on-primary/70">
+<span class="material-symbols-outlined scale-90">mail</span>
+<span class="font-body-md">global@logistics.com</span>
+</div>
+<div class="flex items-center gap-2 text-on-primary/70">
+<span class="material-symbols-outlined scale-90">call</span>
+<span class="font-body-md">+1 (800) 555-0199</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-primary/50 mt-4">© 2024 Global Logistics Inc. All rights reserved.</p>
+</div>
+</footer>
+<script>
+    // Micro-interactions
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-10');
+          }
+        });
+      }, observerOptions);
+
+      // Add fade-in classes to sections
+      const sections = document.querySelectorAll('section > div');
+      sections.forEach(section => {
+        section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(section);
+      });
+    });
+  </script>
+
+
+</body></html>

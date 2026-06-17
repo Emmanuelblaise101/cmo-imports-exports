@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | CMO Imports</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Request an import or export quote from CMO Imports. Use our multi-step RFQ system to get clear, rapid trade pricing estimates.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER SECTION -->
+  <section class="relative h-[360px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" alt="Trade Inquiry" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/30"></div>
+    </div>
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-16 text-white reveal-up">
+      <h1 class="font-heading text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Request an Import or Export Quote</h1>
+      <p class="text-white/80 max-w-2xl text-base leading-relaxed">
+        Submit your procurement or export requirements below. Our trade analysts will calculate landing costs, product pricing, and custom clearing parameters for your selected goods.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-slate-500 flex gap-2 items-center">
+    <a href="index.html" class="hover:text-primary hover-lift inline-block">Home</a>
+    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+    <span class="text-primary font-medium">Request Quote</span>
+  </div>
+
+  <!-- MULTI-STEP FORM SECTION -->
+  <section id="quote-form-container" class="py-12 max-w-4xl mx-auto px-6 mb-24">
+    <div class="bg-white p-8 md:p-12 rounded-3xl border border-slate-200/50 shadow-sm reveal-up">
+      
+      <!-- Progress Bar Navigation Header -->
+      <div class="relative flex justify-between items-center mb-12 max-w-md mx-auto">
+        <!-- Connecting Line Background -->
+        <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-slate-100 -z-10 rounded"></div>
+        <!-- Connecting Line Fill Progress -->
+        <div id="progress-bar-fill" class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-accent -z-10 rounded transition-all duration-500" style="width: 0%;"></div>
+
+        <!-- Step 1 Dot -->
+        <div class="flex flex-col items-center">
+          <div class="progress-step w-8 h-8 rounded-full border-2 border-accent bg-accent text-primary flex items-center justify-center font-bold text-xs transition-all duration-300">1</div>
+          <span class="text-[10px] uppercase font-bold text-slate-500 mt-2">Route</span>
+        </div>
+        <!-- Step 2 Dot -->
+        <div class="flex flex-col items-center">
+          <div class="progress-step w-8 h-8 rounded-full border-2 border-slate-600 bg-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs transition-all duration-300">2</div>
+          <span class="text-[10px] uppercase font-bold text-slate-500 mt-2">Cargo</span>
+        </div>
+        <!-- Step 3 Dot -->
+        <div class="flex flex-col items-center">
+          <div class="progress-step w-8 h-8 rounded-full border-2 border-slate-600 bg-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs transition-all duration-300">3</div>
+          <span class="text-[10px] uppercase font-bold text-slate-500 mt-2">Contact</span>
+        </div>
+        <!-- Step 4 Dot -->
+        <div class="flex flex-col items-center">
+          <div class="progress-step w-8 h-8 rounded-full border-2 border-slate-600 bg-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs transition-all duration-300">4</div>
+          <span class="text-[10px] uppercase font-bold text-slate-500 mt-2">Confirm</span>
+        </div>
+      </div>
+
+      <!-- Main Form Wrapper -->
+      <form id="multi-step-quote-form">
+        
+        <!-- STEP 1: Shipment Type & Route -->
+        <div class="quote-step space-y-6">
+          <h3 class="font-heading text-xl font-bold text-primary mb-6 pb-2 border-b border-slate-100">Step 1: Trade Category & Destination</h3>
+          
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Trade Operation Mode</label>
+            <select id="shipment-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" required>
+              <option value="">-- Select Trade Category --</option>
+              <optgroup label="Import Goods (CMO Imports)">
+                <option value="Import: Vehicles / Cars">Vehicles & Cars</option>
+                <option value="Import: Laptops & Computers">Laptops & Computers</option>
+                <option value="Import: Smart Refrigerators">Smart Refrigerators</option>
+                <option value="Import: Home Appliances">Home Electrical Appliances</option>
+              </optgroup>
+              <optgroup label="Export Goods (CMO Exports)">
+                <option value="Export: Cocoa Beans">Premium Cocoa Beans</option>
+                <option value="Export: Cashew Nuts">Raw Cashew Nuts</option>
+                <option value="Export: Sesame Seeds">Sesame Seeds</option>
+                <option value="Export: Ginger">Split-Dried Ginger</option>
+                <option value="Export: Charcoal">Hardwood Charcoal</option>
+                <option value="Export: Textiles">Cotton & Textiles</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-4">
+              <h4 class="text-xs font-bold uppercase text-primary tracking-wider">Origin Location</h4>
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">Country</label>
+                <input type="text" id="origin-country" placeholder="e.g. China" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+              </div>
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">City / Port</label>
+                <input type="text" id="origin-city" placeholder="e.g. Shenzhen" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <h4 class="text-xs font-bold uppercase text-primary tracking-wider">Destination Location</h4>
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">Country</label>
+                <input type="text" id="dest-country" placeholder="e.g. Nigeria" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+              </div>
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">City / Port</label>
+                <input type="text" id="dest-city" placeholder="e.g. Apapa, Lagos" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 flex justify-end">
+            <button type="button" class="btn-next btn-premium bg-primary text-white font-bold px-8 py-4 rounded-xl text-sm">
+              Next Step <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5 inline-block"></i>
+              <span class="btn-hover-bg bg-secondary"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Cargo Parameters -->
+        <div class="quote-step hidden space-y-6">
+          <h3 class="font-heading text-xl font-bold text-primary mb-6 pb-2 border-b border-slate-100">Step 2: Order Volume & Details</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Weight / Quantity (e.g. 1 Unit, 50 Tons)</label>
+              <input type="text" id="cargo-weight" placeholder="e.g. 1 Unit, 50 Tons" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Cargo Category</label>
+              <select id="cargo-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                <option value="">-- Select Product Category --</option>
+                <option value="Vehicles">Vehicles & Cars</option>
+                <option value="Electronics">Computing & Electronics</option>
+                <option value="Appliances">Home Appliances</option>
+                <option value="Agriculture">Agricultural Commodities</option>
+                <option value="Textiles">Textiles & Ankara Prints</option>
+                <option value="Other">Other Goods</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Estimated Order Value ($ USD)</label>
+              <input type="number" id="cargo-value" placeholder="e.g. 25000" min="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Package Specifications / Special Marks (optional)</label>
+              <input type="text" id="cargo-dims" placeholder="e.g. 120x80x160 cm, Bubble wrap" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+          </div>
+
+          <div class="pt-6 flex justify-between">
+            <button type="button" class="btn-prev btn-premium border border-slate-300 text-primary font-bold px-8 py-4 rounded-xl text-sm">
+              <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5 inline-block"></i> Back
+              <span class="btn-hover-bg bg-slate-50"></span>
+            </button>
+            <button type="button" class="btn-next btn-premium bg-primary text-white font-bold px-8 py-4 rounded-xl text-sm">
+              Next Step <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5 inline-block"></i>
+              <span class="btn-hover-bg bg-secondary"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Contact & Notes -->
+        <div class="quote-step hidden space-y-6">
+          <h3 class="font-heading text-xl font-bold text-primary mb-6 pb-2 border-b border-slate-100">Step 3: Contact Information</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Full Name</label>
+              <input type="text" id="contact-name" placeholder="John Doe" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Company Name (optional)</label>
+              <input type="text" id="contact-company" placeholder="e.g. Apex Agri Trade" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Email Address</label>
+              <input type="email" id="contact-email" placeholder="john@company.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Phone / WhatsApp Number</label>
+              <input type="tel" id="contact-phone" placeholder="e.g. +234..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold uppercase text-slate-500 tracking-wider">Special Requests / Order Notes (optional)</label>
+            <textarea id="contact-notes" placeholder="Please list any specific vehicle trims, product variants, or packaging preferences required..." rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm resize-none"></textarea>
+          </div>
+
+          <div class="pt-6 flex justify-between">
+            <button type="button" class="btn-prev btn-premium border border-slate-300 text-primary font-bold px-8 py-4 rounded-xl text-sm">
+              <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5 inline-block"></i> Back
+              <span class="btn-hover-bg bg-slate-50"></span>
+            </button>
+            <button type="submit" class="btn-premium bg-accent hover:shadow-xl text-primary font-bold px-8 py-4 rounded-xl text-sm">
+              Submit RFQ Request <i data-lucide="check" class="w-4 h-4 ml-1.5 inline-block"></i>
+              <span class="btn-hover-bg bg-white"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Confirmation screen -->
+        <div class="quote-step hidden text-center py-8 space-y-6">
+          <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 mx-auto mb-4">
+            <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+          </div>
+          
+          <h3 class="font-heading text-3xl font-extrabold text-primary">Request Submitted!</h3>
+          <p class="text-slate-600 text-sm max-w-md mx-auto">
+            Your quote parameters have been logged. Our trade desk will verify stock availability, clearing costs, and export duties.
+          </p>
+          
+          <!-- Summary card box -->
+          <div class="bg-slate-50 p-6 rounded-2xl max-w-lg mx-auto text-left space-y-4 text-xs border border-slate-200/50">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-400 font-bold">RFQ REF:</span>
+              <span id="summary-rfq-ref" class="text-primary font-extrabold font-mono">CMO-RFQ-XXXXXX</span>
+            </div>
+            <hr class="border-slate-200">
+            <div class="flex justify-between">
+              <span class="text-slate-400 font-semibold">Service Type:</span>
+              <span id="summary-type" class="font-bold text-slate-800">--</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400 font-semibold">Transit Route:</span>
+              <span id="summary-route" class="font-bold text-slate-800">--</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400 font-semibold">Order Parameters:</span>
+              <span id="summary-details" class="font-bold text-slate-800">--</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400 font-semibold">Contact:</span>
+              <span id="summary-contact" class="font-bold text-slate-800">--</span>
+            </div>
+          </div>
+
+          <div class="pt-8 flex flex-col sm:flex-row justify-center gap-4">
+            <a href="index.html" class="btn-premium bg-primary text-white font-bold px-6 py-3 rounded-xl text-sm">
+              Back to Home
+              <span class="btn-hover-bg bg-secondary"></span>
+            </a>
+            <a href="imports.html" class="btn-premium border border-slate-300 text-primary font-bold px-6 py-3 rounded-xl text-sm hover:bg-slate-50">
+              View Catalog
+              <span class="btn-hover-bg bg-slate-100"></span>
+            </a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/quote-form.js"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

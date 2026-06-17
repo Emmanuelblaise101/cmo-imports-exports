@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMO Imports | Global Logistics & Trade Solutions</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="CMO Imports is a premier Nigerian-based logistics and trade company providing sea freight, air freight, customs brokerage, and supply chain solutions.">
+  <meta name="keywords" content="logistics, import, export, Nigeria, freight forwarding, customs clearance, shipping, air freight, sea cargo">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CMO Imports | Global Logistics & Trade Solutions">
+  <meta property="og:description" content="Connecting markets, simplifying logistics. Reliable freight forwarding, customs brokerage, and cargo management.">
+  <meta property="og:image" content="assets/images/og-home.jpg">
+  <meta property="og:url" content="https://cmo-logistics.com">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v3 via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay for Cinematic Texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR (Hidden on Mobile) -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo wordmark -->
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA (Desktop) -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent hover:shadow-xl text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <!-- Hamburger button (Mobile) -->
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+      <div class="text-xs text-white/50 text-center">
+        <p>+234 803 123 4567</p>
+        <p class="mt-1">info@cmo-imports.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION WITH VIDEO BACKGROUND -->
+  <section class="relative h-screen w-full flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <!-- Background Video -->
+      <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+        <source src="assets/video/cargo_ship.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <!-- Dark Cinematic Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-20">
+      <div class="max-w-3xl text-white reveal-up">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 border border-accent/30 text-accent font-semibold text-xs uppercase tracking-widest mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span> Nigeria's Premier Import & Export Partner
+        </span>
+        <h1 class="font-heading text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+          Global Trade, Simplified.<br>Delivered On Time.
+        </h1>
+        <p class="font-sans text-lg text-white/80 mb-10 max-w-xl leading-relaxed">
+          CMO Imports is a trusted global trading company. We import premium vehicles, computing equipment, and home appliances, and export high-grade West African agricultural commodities and prints.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="quote.html" class="btn-premium bg-accent hover:shadow-xl text-primary font-bold px-8 py-4 rounded-xl flex items-center gap-2">
+            Get a Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span class="btn-hover-bg bg-white"></span>
+          </a>
+          <a href="imports.html" class="btn-premium border border-white/30 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/10">
+            Import Catalog
+            <span class="btn-hover-bg bg-white/5"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating Bottom indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 text-center animate-bounce hidden md:block">
+      <span class="text-xs uppercase tracking-widest block mb-1">Scroll to explore</span>
+      <i data-lucide="chevron-down" class="w-5 h-5 mx-auto"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP (HIGHLIGHTS BAND) -->
+  <section class="bg-primary text-white py-12 relative z-20 shadow-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Item 1 -->
+        <div class="flex items-center gap-4 group hover-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Fast & Reliable</h4>
+            <p class="text-xs text-white/60 mt-0.5">Prompt transits and secure clearing</p>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="flex items-center gap-4 group hover-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Secured Cargo</h4>
+            <p class="text-xs text-white/60 mt-0.5">Fully insured and monitored goods</p>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="flex items-center gap-4 group hover-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Global Network</h4>
+            <p class="text-xs text-white/60 mt-0.5">Connections in major shipping hubs</p>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="flex items-center gap-4 group hover-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Customs Clearance</h4>
+            <p class="text-xs text-white/60 mt-0.5">Hassle-free brokerage handling</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW SECTION -->
+  <section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+      <div class="max-w-2xl reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Global Trade Catalog</span>
+        <h2 class="font-heading text-3xl md:text-5xl font-extrabold text-primary">Our Imported & Exported Goods</h2>
+      </div>
+      <div class="mt-6 md:mt-0 reveal-up">
+        <a href="imports.html" class="inline-flex items-center gap-2 text-primary hover:text-accent font-bold transition-colors">
+          View Imports <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Double Column Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 stagger-grid">
+      <!-- Import Goods Card -->
+      <div class="stagger-item bg-white p-8 md:p-12 rounded-[2.5rem] shadow-sm border border-slate-200/60 service-card group flex flex-col justify-between">
+        <div>
+          <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-8">
+            <i data-lucide="download-cloud" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-heading text-3xl font-bold text-primary mb-4">Imported Goods</h3>
+          <p class="text-sm text-slate-600 mb-8 leading-relaxed">
+            CMO Imports brings the world's finest retail and commercial products directly to West Africa. We manage procurement, custom clearance, and port logistics for:
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="car" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Premium Vehicles & Cars</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="laptop" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Laptops & Computing Equipment</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="snowflake" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Smart Refrigerators & Cold Storage</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="tv" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Home Electrical Appliances</span>
+            </li>
+          </ul>
+        </div>
+        <a href="imports.html" class="btn-premium w-full text-center bg-primary text-white py-4 rounded-xl font-bold text-sm">
+          Explore Import Catalog
+          <span class="btn-hover-bg bg-accent"></span>
+        </a>
+      </div>
+
+      <!-- Export Goods Card -->
+      <div class="stagger-item bg-white p-8 md:p-12 rounded-[2.5rem] shadow-sm border border-slate-200/60 service-card group flex flex-col justify-between">
+        <div>
+          <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-8">
+            <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-heading text-3xl font-bold text-primary mb-4">Exported Goods</h3>
+          <p class="text-sm text-slate-600 mb-8 leading-relaxed">
+            Connecting Nigerian agriculture and resources to international buyers. We process, package, and containerize top-grade domestic cargo:
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="leaf" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Premium Cocoa Beans & Cashews</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="sprout" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Sesame Seeds & Split Ginger</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="flame" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">Hardwood Charcoal (Grade A)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-primary"><i data-lucide="shirt" class="w-4 h-4"></i></div>
+              <span class="text-sm font-semibold text-slate-700">African Cotton & Textiles</span>
+            </li>
+          </ul>
+        </div>
+        <a href="exports.html" class="btn-premium w-full text-center bg-primary text-white py-4 rounded-xl font-bold text-sm">
+          Explore Export Catalog
+          <span class="btn-hover-bg bg-accent"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS & COUNTERS SECTION -->
+  <section class="py-20 bg-primary text-white relative overflow-hidden">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        <!-- Stat 1 -->
+        <div class="reveal-up">
+          <p class="font-heading text-5xl md:text-6xl font-extrabold text-accent mb-2">
+            <span class="stat-counter" data-target="15">0</span>+
+          </p>
+          <p class="text-xs uppercase tracking-widest text-white/60">Years in Business</p>
+        </div>
+        <!-- Stat 2 -->
+        <div class="reveal-up">
+          <p class="font-heading text-5xl md:text-6xl font-extrabold text-accent mb-2">
+            <span class="stat-counter" data-target="500">0</span>+
+          </p>
+          <p class="text-xs uppercase tracking-widest text-white/60">Shipments Handled</p>
+        </div>
+        <!-- Stat 3 -->
+        <div class="reveal-up">
+          <p class="font-heading text-5xl md:text-6xl font-extrabold text-accent mb-2">
+            <span class="stat-counter" data-target="20">0</span>+
+          </p>
+          <p class="text-xs uppercase tracking-widest text-white/60">Countries Served</p>
+        </div>
+        <!-- Stat 4 -->
+        <div class="reveal-up">
+          <p class="font-heading text-5xl md:text-6xl font-extrabold text-accent mb-2">
+            <span class="stat-counter" data-target="98">0</span>%
+          </p>
+          <p class="text-xs uppercase tracking-widest text-white/60">Client Retention</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-24 bg-[#F1F3F5]/50 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16 reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Client Feedback</span>
+        <h2 class="font-heading text-3xl md:text-5xl font-extrabold text-primary">What Our Partners Say</h2>
+        <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Testimonials Carousel Container -->
+      <div class="max-w-4xl mx-auto relative reveal-up">
+        <div class="overflow-hidden bg-white p-8 md:p-16 rounded-3xl shadow-sm border border-slate-200/50">
+          <div class="relative h-[250px] md:h-[180px] w-full">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-slide absolute inset-0 transition-opacity duration-500 flex flex-col justify-between">
+              <p class="text-base md:text-lg text-slate-700 italic leading-relaxed">
+                "CMO Imports has completely streamlined our machinery import stream from China. Their customs clearance team in Lagos port cleared our heavy cargo 5 days ahead of schedule. Exceptional communication throughout."
+              </p>
+              <div class="flex items-center gap-4 mt-6">
+                <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-primary">OA</div>
+                <div>
+                  <h4 class="font-bold text-sm text-primary">Olawale Alabi</h4>
+                  <p class="text-xs text-slate-500">Director of Operations, West Africa Agro-Machinery Ltd</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 (Hidden initially) -->
+            <div class="testimonial-slide absolute inset-0 transition-opacity duration-500 opacity-0 flex flex-col justify-between pointer-events-none">
+              <p class="text-base md:text-lg text-slate-700 italic leading-relaxed">
+                "We export agricultural commodity products to the UK and USA. The logistical coordination and paperwork verification from CMO trade consultants have eliminated any custom holds. A truly strategic partner."
+              </p>
+              <div class="flex items-center gap-4 mt-6">
+                <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-primary">CI</div>
+                <div>
+                  <h4 class="font-bold text-sm text-primary">Chinedu Ike</h4>
+                  <p class="text-xs text-slate-500">Founder, Ike Organic Farm Exports</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Testimonial 3 (Hidden initially) -->
+            <div class="testimonial-slide absolute inset-0 transition-opacity duration-500 opacity-0 flex flex-col justify-between pointer-events-none">
+              <p class="text-base md:text-lg text-slate-700 italic leading-relaxed">
+                "Speed is the main currency in our business. CMO's air freight team handled our medical spare parts delivery with absolute priority and zero friction. We highly recommend their team."
+              </p>
+              <div class="flex items-center gap-4 mt-6">
+                <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-primary">AM</div>
+                <div>
+                  <h4 class="font-bold text-sm text-primary">Amina Mohammed</h4>
+                  <p class="text-xs text-slate-500">Supply Chain Manager, Horizon Healthcare Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="flex justify-center gap-4 mt-8">
+          <button id="prev-testimonial" class="w-10 h-10 rounded-full border border-slate-300 hover:border-primary hover:bg-primary hover:text-white transition-all flex items-center justify-center text-slate-600" aria-label="Previous Testimonial">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-testimonial" class="w-10 h-10 rounded-full border border-slate-300 hover:border-primary hover:bg-primary hover:text-white transition-all flex items-center justify-center text-slate-600" aria-label="Next Testimonial">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS LOGO MARQUEE -->
+  <section class="py-12 bg-white border-y border-slate-200/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <p class="text-center text-xs uppercase tracking-widest text-slate-400 font-semibold mb-8">Registered certifications & carrier alliances</p>
+      <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-40 hover:opacity-60 transition-opacity">
+        <span class="font-heading font-extrabold text-base tracking-widest">FIATA ALLIANCE</span>
+        <span class="font-heading font-extrabold text-base tracking-widest">IATA AGENT</span>
+        <span class="font-heading font-extrabold text-base tracking-widest">AEO CERTIFIED</span>
+        <span class="font-heading font-extrabold text-base tracking-widest">NPA REGISTERED</span>
+        <span class="font-heading font-extrabold text-base tracking-widest">ISO 9001:2015</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA CONVERSION SECTION -->
+  <section class="py-20 bg-secondary text-white relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal-up">
+        <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-6 leading-tight">Ready to Partner with CMO Imports?</h2>
+        <p class="text-white/80 text-sm md:text-base leading-relaxed mb-8 max-w-lg">
+          Talk to our trade desk or submit a quick quotation request. Get transparent pricing, inventory availability, and shipping timelines for your imported or exported goods.
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="headphones" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-white/55">Direct WhatsApp Call</p>
+            <p class="font-bold text-sm md:text-base">+234 803 123 4567</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-primary/40 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/10 reveal-up">
+        <h3 class="font-heading text-xl font-bold mb-6">Need a Quick Estimate?</h3>
+        <p class="text-xs text-white/70 mb-6">Use our multi-step RFQ system to submit your product order or export inquiry. We review your requirements and respond in less than 24 hours.</p>
+        <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-bold py-4 rounded-xl">
+          Start Quote Request
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <!-- Col 1: Logo & Tagline -->
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70" aria-label="Twitter">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70" aria-label="Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Navigation Links -->
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Services Short Links -->
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Newsletter -->
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom copyright band -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <!-- System Operational indicator -->
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Testimonials slider logic
+    const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+    const prevBtn = document.getElementById('prev-testimonial');
+    const nextBtn = document.getElementById('next-testimonial');
+    let activeIdx = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, idx) => {
+        if (idx === index) {
+          slide.classList.remove('opacity-0', 'pointer-events-none');
+          slide.classList.add('opacity-100');
+        } else {
+          slide.classList.add('opacity-0', 'pointer-events-none');
+          slide.classList.remove('opacity-100');
+        }
+      });
+    }
+
+    if (prevBtn && nextBtn && slides.length > 0) {
+      nextBtn.addEventListener('click', () => {
+        activeIdx = (activeIdx + 1) % slides.length;
+        showSlide(activeIdx);
+      });
+      prevBtn.addEventListener('click', () => {
+        activeIdx = (activeIdx - 1 + slides.length) % slides.length;
+        showSlide(activeIdx);
+      });
+    }
+  </script>
+</body>
+</html>

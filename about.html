@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | CMO Imports</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Learn about CMO Imports, our values, our team, and our founding story. We import premium consumer goods and export West African agricultural products directly.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER SECTION (CINEMATIC IMAGE HERO) -->
+  <section class="relative h-[400px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop" alt="Cargo Terminal" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/30"></div>
+    </div>
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-16 text-white reveal-up">
+      <span class="text-accent font-bold text-xs uppercase tracking-widest block mb-3">Who We Are</span>
+      <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Our Legacy & Mission</h1>
+      <p class="text-white/80 max-w-2xl text-base leading-relaxed">
+        Sourcing premium global products for the domestic market, and delivering high-grade West African commodities to global trade partners.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-slate-500 flex gap-2 items-center">
+    <a href="index.html" class="hover:text-primary hover-lift inline-block">Home</a>
+    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+    <span class="text-primary font-medium">About</span>
+  </div>
+
+  <!-- COMPANY STORY -->
+  <section class="py-16 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal-up">
+      <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Our Roots</span>
+      <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-primary mb-6">Pioneering Trade Connections</h2>
+      <p class="text-slate-600 leading-relaxed mb-6">
+        Founded in Lagos, Nigeria, CMO Imports commenced operations with a simple mission: to make international trade direct and accessible. We handle direct procurement, shipping, compliance, and customs clearance internally to bring premium goods directly to domestic buyers, and reliable crops directly to international buyers.
+      </p>
+      <p class="text-slate-600 leading-relaxed">
+        Today, we import and export thousands of tons of high-demand items annually, focusing on Grade-A vehicles, computing equipment, household appliances, and West African agricultural commodities such as cocoa beans, cashews, ginger, and sesame seeds.
+      </p>
+    </div>
+    <div class="relative reveal-up">
+      <div class="absolute -inset-4 bg-accent/10 rounded-3xl -rotate-2"></div>
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" alt="Logistics Center" class="relative w-full h-[400px] object-cover rounded-3xl shadow-xl">
+    </div>
+  </section>
+
+  <!-- VALUES SECTION -->
+  <section class="py-20 bg-primary text-white relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Core Pillars</span>
+        <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-4">Values that Drive Us</h2>
+        <p class="text-white/60 text-sm md:text-base leading-relaxed">Our daily operations, trade relations, and customer support are guided by four unyielding principles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-grid">
+        <!-- Integrity -->
+        <div class="stagger-item bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center text-accent mb-6">
+            <i data-lucide="scale" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold mb-3">Integrity</h3>
+          <p class="text-xs text-white/60 leading-relaxed">
+            Honest trade declarations, transparent custom payments, and complete adherence to global trade regulations.
+          </p>
+        </div>
+        <!-- Speed -->
+        <div class="stagger-item bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center text-accent mb-6">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold mb-3">Speed</h3>
+          <p class="text-xs text-white/60 leading-relaxed">
+            Rapid shipment processing and port clearances. We ensure our inventory reaches customers and partners without delay.
+          </p>
+        </div>
+        <!-- Reliability -->
+        <div class="stagger-item bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center text-accent mb-6">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold mb-3">Reliability</h3>
+          <p class="text-xs text-white/60 leading-relaxed">
+            Secure sourcing and handling protocols at every stage, assuring that every product delivered is in pristine condition.
+          </p>
+        </div>
+        <!-- Transparency -->
+        <div class="stagger-item bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center text-accent mb-6">
+            <i data-lucide="eye" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold mb-3">Transparency</h3>
+          <p class="text-xs text-white/60 leading-relaxed">
+            Upfront, transparent pricing with zero hidden clearing costs. You know exactly what you are paying for.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE OF MILESTONES -->
+  <section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+    <div class="text-center max-w-3xl mx-auto mb-20 reveal-up">
+      <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Our History</span>
+      <h2 class="font-heading text-3xl md:text-5xl font-extrabold text-primary">Strategic Milestones</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <!-- Timeline Wrapper -->
+    <div class="relative border-l-2 border-slate-200 ml-4 md:ml-0 md:grid md:grid-cols-2 md:border-l-0 md:before:absolute md:before:left-1/2 md:before:-translate-x-px md:before:w-0.5 md:before:h-full md:before:bg-slate-200">
+      
+      <!-- Event 1 (Left Side on Desktop) -->
+      <div class="relative pb-16 md:pb-12 pr-0 md:pr-12 md:text-right group reveal-up">
+        <!-- Dot indicator -->
+        <div class="absolute left-[-9px] md:left-auto md:right-[-9px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-bglight bg-accent group-hover:scale-125 transition-transform z-10"></div>
+        <div class="ml-8 md:ml-0">
+          <span class="font-heading font-extrabold text-xl text-accent block mb-1">2011</span>
+          <h3 class="font-heading font-bold text-lg text-primary mb-2">Company Foundation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-md md:ml-auto">
+            CMO Imports begins in Lagos, specializing in direct import-export trade operations and customs compliance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Blank grid element for Desktop spacing -->
+      <div class="hidden md:block"></div>
+      <div class="hidden md:block"></div>
+
+      <!-- Event 2 (Right Side on Desktop) -->
+      <div class="relative pb-16 md:pb-12 pl-0 md:pl-12 group reveal-up">
+        <div class="absolute left-[-9px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-bglight bg-accent group-hover:scale-125 transition-transform z-10"></div>
+        <div class="ml-8">
+          <span class="font-heading font-extrabold text-xl text-accent block mb-1">2016</span>
+          <h3 class="font-heading font-bold text-lg text-primary mb-2">Bulk Agricultural Exports</h3>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+            Expanded into global exports of premium commodities, establishing solid supply partnerships in North America, Europe, and Asia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Event 3 (Left Side on Desktop) -->
+      <div class="relative pb-16 md:pb-12 pr-0 md:pr-12 md:text-right group reveal-up">
+        <div class="absolute left-[-9px] md:left-auto md:right-[-9px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-bglight bg-accent group-hover:scale-125 transition-transform z-10"></div>
+        <div class="ml-8 md:ml-0">
+          <span class="font-heading font-extrabold text-xl text-accent block mb-1">2021</span>
+          <h3 class="font-heading font-bold text-lg text-primary mb-2">Direct Consumer Imports</h3>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-md md:ml-auto">
+            Built dedicated channels for importing and distributing premium vehicles, computing equipment, and home appliances directly to the Nigerian retail market.
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden md:block"></div>
+      <div class="hidden md:block"></div>
+
+      <!-- Event 4 (Right Side on Desktop) -->
+      <div class="relative pb-4 pl-0 md:pl-12 group reveal-up">
+        <div class="absolute left-[-9px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-bglight bg-accent group-hover:scale-125 transition-transform z-10"></div>
+        <div class="ml-8">
+          <span class="font-heading font-extrabold text-xl text-accent block mb-1">2026</span>
+          <h3 class="font-heading font-bold text-lg text-primary mb-2">Digital Catalog Integration</h3>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+            Launch of our interactive online catalog with real-time quote generation for all imported and exported inventory.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEADERSHIP TEAM SECTION -->
+  <section class="py-24 bg-[#F1F3F5]/40 border-t border-slate-200/50">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Our Leaders</span>
+        <h2 class="font-heading text-3xl md:text-5xl font-extrabold text-primary">Board of Management</h2>
+        <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-grid">
+        <!-- Leader 1 -->
+        <div class="stagger-item bg-white p-6 rounded-3xl border border-slate-200/50 shadow-sm hover-lift">
+          <div class="w-full aspect-[4/5] bg-primary/5 rounded-2xl flex items-center justify-center font-heading text-5xl font-bold text-primary mb-6">
+            CO
+          </div>
+          <h3 class="font-heading font-bold text-lg text-primary">Chief O. Onyekwelu</h3>
+          <p class="text-xs text-accent uppercase tracking-widest font-semibold mt-1">Managing Director & CEO</p>
+          <p class="text-xs text-slate-500 mt-3">20+ years of global trade, procurement, and import-export operations.</p>
+        </div>
+        <!-- Leader 2 -->
+        <div class="stagger-item bg-white p-6 rounded-3xl border border-slate-200/50 shadow-sm hover-lift">
+          <div class="w-full aspect-[4/5] bg-primary/5 rounded-2xl flex items-center justify-center font-heading text-5xl font-bold text-primary mb-6">
+            AO
+          </div>
+          <h3 class="font-heading font-bold text-lg text-primary">Alhaji A. Olayiwola</h3>
+          <p class="text-xs text-accent uppercase tracking-widest font-semibold mt-1">Director of Operations</p>
+          <p class="text-xs text-slate-500 mt-3">Expert in maritime trade, shipping compliance, and commodity supply chains.</p>
+        </div>
+        <!-- Leader 3 -->
+        <div class="stagger-item bg-white p-6 rounded-3xl border border-slate-200/50 shadow-sm hover-lift">
+          <div class="w-full aspect-[4/5] bg-primary/5 rounded-2xl flex items-center justify-center font-heading text-5xl font-bold text-primary mb-6">
+            EM
+          </div>
+          <h3 class="font-heading font-bold text-lg text-primary">Emmanuel Mbah</h3>
+          <p class="text-xs text-accent uppercase tracking-widest font-semibold mt-1">Head of Customs Clearance</p>
+          <p class="text-xs text-slate-500 mt-3">Specialist in import-export compliance, tariffs, and customs clearances.</p>
+        </div>
+        <!-- Leader 4 -->
+        <div class="stagger-item bg-white p-6 rounded-3xl border border-slate-200/50 shadow-sm hover-lift">
+          <div class="w-full aspect-[4/5] bg-primary/5 rounded-2xl flex items-center justify-center font-heading text-5xl font-bold text-primary mb-6">
+            FS
+          </div>
+          <h3 class="font-heading font-bold text-lg text-primary">Fatima Sani</h3>
+          <p class="text-xs text-accent uppercase tracking-widest font-semibold mt-1">Trade Compliance Consultant</p>
+          <p class="text-xs text-slate-500 mt-3">Coordinates direct trading partnerships and commodity export agreements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export Catalog | CMO Imports</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore high-grade agricultural commodities and prints exported globally from Nigeria by CMO Imports. Premium cocoa beans, raw cashews, ginger, and sesame seeds.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A1628',
+            accent: '#F59E0B',
+            secondary: '#1E3A5F',
+            bglight: '#F8F9FA',
+            darktext: '#1A1A2E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bglight text-darktext relative">
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-primary text-white text-xs py-2 px-6 hidden md:flex justify-between items-center z-50 relative border-b border-white/10">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent"></i> +234 803 123 4567</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i> info@cmo-imports.com</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent"></i> Mon - Fri: 8:00 AM - 5:00 PM WAT</span>
+      <span class="bg-accent/20 text-accent font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide">Lagos HQ</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header id="navbar-primary" class="fixed top-0 md:top-8 left-0 right-0 z-40 navbar-overlay bg-transparent text-white transition-all duration-300 py-4 px-6 md:px-12 max-w-7xl mx-auto md:rounded-full">
+    <nav class="flex justify-between items-center w-full">
+      <!-- Logo image -->
+      <a href="index.html" class="flex items-center group">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Home</a>
+        <a href="about.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">About</a>
+        <a href="imports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Import Goods</a>
+        <a href="exports.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Export Goods</a>
+        <a href="contact.html" class="nav-link font-medium text-sm hover:text-accent transition-colors pb-1 border-b-2 border-transparent hover:border-accent">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <a href="quote.html" class="btn-premium bg-accent text-primary font-semibold px-6 py-2.5 rounded-full text-sm">
+          Get a Quote
+          <span class="btn-hover-bg bg-white"></span>
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white hover:text-accent transition-colors" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-primary text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-12 w-auto object-contain">
+        <button id="close-menu-btn" class="text-white hover:text-accent transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-lg font-medium">
+        <a href="index.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Home</a>
+        <a href="about.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">About</a>
+        <a href="imports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Import Goods</a>
+        <a href="exports.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Export Goods</a>
+        <a href="contact.html" class="hover:text-accent transition-colors py-2 border-b border-white/5">Contact</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="quote.html" class="btn-premium w-full text-center bg-accent text-primary font-semibold py-4 rounded-xl">
+        Get a Quote
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER SECTION -->
+  <section class="relative h-[400px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/images/cocoa_beans.jpg" alt="Exported Goods" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/30"></div>
+    </div>
+    <div class="relative z-10 w-full px-6 md:px-12 max-w-7xl mx-auto mt-16 text-white reveal-up">
+      <span class="text-accent font-bold text-xs uppercase tracking-widest block mb-3">Agricultural & Material Exports</span>
+      <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Exported West African Goods</h1>
+      <p class="text-white/80 max-w-2xl text-base leading-relaxed">
+        Exporting premium Grade-A Nigerian resources, agricultural crops, and textiles processed and quality-verified for global trade partners.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-slate-500 flex gap-2 items-center">
+    <a href="index.html" class="hover:text-primary hover-lift inline-block">Home</a>
+    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+    <span class="text-primary font-medium">Export Catalog</span>
+  </div>
+
+  <!-- EXPORT CATALOG SECTION -->
+  <section class="py-16 max-w-7xl mx-auto px-6 md:px-12">
+    <div id="export" class="scroll-mt-32">
+      <div class="mb-12 border-l-4 border-accent pl-4">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-1">Export Catalog</span>
+        <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-primary">Exported Agricultural Commodities & Materials</h2>
+        <p class="text-slate-600 text-sm mt-2 max-w-3xl">Premium Grade-A Nigerian resources and crops processed, quality-verified, and shipped globally to international trade partners.</p>
+      </div>
+
+      <!-- Export Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-grid">
+        
+        <!-- Commodity 1: Cocoa Beans -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/cocoa_beans.jpg" alt="Cocoa Beans" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Agriculture</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Premium Cocoa Beans</h3>
+              <p class="text-xs text-slate-500 mb-4">Well-Fermented & Dried Cocoa Beans</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦8,200,000 / MT</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $10,500 USD / Ton</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Moisture Content: Max 7.5%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Moldy Beans: Max 3%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Packaging: 64kg Jute Bags</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=cocoa" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commodity 2: Cashew Nuts -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/cashew_nuts.png" alt="Cashew Nuts" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Agriculture</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Raw Cashew Nuts (RCN)</h3>
+              <p class="text-xs text-slate-500 mb-4">Dry Shell-On Cashew Nuts (CAS 48+)</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦1,450,000 / MT</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $1,850 USD / Ton</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Outturn (KOR): 48 - 50 lbs</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Nut Count: 180 - 200 nuts/kg</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Packaging: 80kg Jute Bags</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=cashew" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commodity 3: Sesame Seeds -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/sesame_seeds.jpg" alt="Sesame Seeds" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Agriculture</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Natural Sesame Seeds</h3>
+              <p class="text-xs text-slate-500 mb-4">Machine Cleaned Raw White Sesame Seeds</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦1,800,000 / MT</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $2,300 USD / Ton</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Purity Level: Min 99%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Admixture: Max 1%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Oil Content: Min 51%</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=sesame" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commodity 4: Split-Dried Ginger -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/ginger.jpg" alt="Ginger" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Agriculture</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Split-Dried Ginger</h3>
+              <p class="text-xs text-slate-500 mb-4">Sun-Dried Split Ginger Roots</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦2,100,000 / MT</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $2,700 USD / Ton</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Moisture Content: Max 9%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Extraneous Matter: Max 2%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Packaging: 40kg PP Bags</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=ginger" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commodity 5: Hardwood Charcoal -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/charcoal.png" alt="Hardwood Charcoal" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Energy</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Hardwood Lump Charcoal</h3>
+              <p class="text-xs text-slate-500 mb-4">Grade-A Ayin / Oak Wood Charcoal</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦320,000 / MT</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $410 USD / Ton</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Fixed Carbon: >75%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Moisture Content: Max 6%</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Ash Content: Max 3-4%</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=charcoal" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commodity 6: African Textiles -->
+        <div class="stagger-item bg-white rounded-3xl overflow-hidden border border-slate-200/50 shadow-sm hover-lift flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+              <img src="assets/images/cotton_textiles.jpg" alt="African Fabrics" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-4 left-4 bg-accent text-primary font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Textiles</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-primary mb-1">Cotton Lint & African Prints</h3>
+              <p class="text-xs text-slate-500 mb-4">Export-Grade Raw Cotton & Traditional Prints</p>
+              <div class="bg-primary/5 rounded-2xl p-3 mb-4">
+                <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-wider">FOB Price (Lagos Port)</span>
+                <span class="font-heading font-extrabold text-xl text-primary">₦950,000 / Bale</span>
+                <span class="text-[10px] text-slate-600 font-medium block mt-0.5">Reference Value: $1,200 USD / Bale</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Staple Length: 1-1/8"</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Micronaire: 3.5 - 4.9 NCL</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Premium Ankara/Wax printing options</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="quote.html?item=textiles" class="btn-premium w-full text-center bg-primary text-white py-3 rounded-xl font-bold text-xs">
+              Request Export Quote
+              <span class="btn-hover-bg bg-accent"></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-24 bg-[#F1F3F5]/40 border-t border-slate-200/50">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16 reveal-up">
+        <span class="text-accent font-bold text-sm uppercase tracking-widest block mb-3">Common Questions</span>
+        <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-primary">Export FAQs</h2>
+        <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="space-y-6 reveal-up">
+        <!-- FAQ 1 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">What quality certifications do you provide with agricultural exports?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            All our agricultural exports (cocoa, cashews, ginger, sesame) are fully inspected and certified by relevant regulatory bodies. We provide phytosanitary certificates, SGS quality reports, and clean bills of lading for international buyers.
+          </p>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">What are your standard packaging options for exports?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            We package according to international standards to preserve freshness and quality. Cocoa beans and raw cashews are shipped in 64kg/80kg clean jute bags, ginger in 40kg PP bags, and sesame seeds in 50kg multi-layer paper or PP bags.
+          </p>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/55 shadow-sm">
+          <h4 class="font-heading font-bold text-primary text-base mb-2">What are your trade delivery terms (Incoterms) for exports?</h4>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            We primarily trade under FOB (Free On Board) terms at Lagos Port (Apapa/Tin Can). However, we can accommodate CFR (Cost and Freight) or CIF (Cost, Insurance, and Freight) terms depending on the volume and destination port of our buying partner.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-primary text-white text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 relative z-10 reveal-up">
+      <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-6">Partner with Us for Agricultural Exports</h2>
+      <p class="text-white/60 text-sm md:text-base leading-relaxed mb-10 max-w-xl mx-auto">
+        If you are an international buyer or processor looking for regular, high-volume supply contracts for West African commodities, our export desk is ready to assist.
+      </p>
+      <a href="contact.html" class="btn-premium bg-accent text-primary font-bold px-8 py-4 rounded-xl">
+        Contact Our Offices
+        <span class="btn-hover-bg bg-white"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-20 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div>
+        <img src="assets/images/logo.png" alt="CMO Imports Logo" class="h-16 w-auto object-contain mb-6">
+        <p class="text-sm text-white/60 leading-relaxed mb-6">
+          Leading direct importers of premium consumer goods and reliable exporters of West African agricultural commodities.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-accent hover:text-primary transition-all flex items-center justify-center text-white/70"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="index.html" class="hover:text-accent hover-lift inline-block">Home</a></li>
+          <li><a href="about.html" class="hover:text-accent hover-lift inline-block">About Us</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Import Goods</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Export Goods</a></li>
+          <li><a href="contact.html" class="hover:text-accent hover-lift inline-block">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Trade Goods</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Imported Cars</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Laptops & Computers</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Smart Refrigerators</a></li>
+          <li><a href="imports.html" class="hover:text-accent hover-lift inline-block">Home Appliances</a></li>
+          <li><a href="exports.html" class="hover:text-accent hover-lift inline-block">Agricultural Exports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-bold text-sm uppercase tracking-widest text-accent mb-6">Stay Updated</h4>
+        <p class="text-xs text-white/60 mb-4">Subscribe to our newsletter for trade commodity prices and import inventory updates.</p>
+        <form id="newsletter-form" class="flex gap-2">
+          <input type="email" placeholder="Your email address" class="bg-white/10 text-white placeholder-white/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-accent" required>
+          <button type="submit" class="btn-premium bg-accent hover:shadow-lg text-primary font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+            Join
+            <span class="btn-hover-bg bg-white"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© 2026 CMO Imports Limited. All rights reserved.</p>
+      
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/25 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-green"></span>
+          <span>SYSTEM OPERATIONAL</span>
+        </div>
+        <span id="system-time">18:00:00 WAT</span>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Core and ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Custom JavaScript links -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

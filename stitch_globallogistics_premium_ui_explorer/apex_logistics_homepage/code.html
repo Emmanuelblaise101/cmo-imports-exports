@@ -1,0 +1,481 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Apex Logistics | Global Freight &amp; Supply Chain Solutions</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Scripts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        [data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#44464e",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#fbf8fc",
+                      "on-secondary-fixed-variant": "#93000d",
+                      "primary-fixed-dim": "#b4c6f4",
+                      "tertiary-fixed-dim": "#f8b992",
+                      "on-primary-container": "#7687b2",
+                      "on-secondary-container": "#fffbff",
+                      "secondary-fixed-dim": "#ffb4ac",
+                      "surface": "#fbf8fc",
+                      "on-surface": "#1b1b1e",
+                      "secondary-container": "#db322f",
+                      "on-tertiary-fixed": "#311300",
+                      "surface-container": "#efedf1",
+                      "surface-dim": "#dbd9dd",
+                      "tertiary-fixed": "#ffdbc7",
+                      "tertiary-container": "#391700",
+                      "surface-container-high": "#e9e7eb",
+                      "on-primary-fixed": "#041a3f",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#b37c59",
+                      "inverse-surface": "#303033",
+                      "tertiary": "#150500",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e4e2e5",
+                      "surface-tint": "#4c5e86",
+                      "secondary-fixed": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#b7131a",
+                      "outline": "#75777f",
+                      "on-secondary-fixed": "#410002",
+                      "surface-container-highest": "#e4e2e5",
+                      "primary-fixed": "#d9e2ff",
+                      "on-background": "#1b1b1e",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#34466d",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f2f0f4",
+                      "primary": "#00081e",
+                      "on-tertiary-fixed-variant": "#673c1e",
+                      "surface-container-low": "#f5f3f7",
+                      "surface-bright": "#fbf8fc",
+                      "primary-container": "#0a1f44",
+                      "outline-variant": "#c5c6cf",
+                      "inverse-primary": "#b4c6f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "section-gap": "96px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "48px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Manrope"],
+                      "label-sm": ["Manrope"],
+                      "body-lg": ["Manrope"],
+                      "headline-lg": ["Manrope"],
+                      "display-lg": ["Manrope"],
+                      "display-lg-mobile": ["Manrope"],
+                      "label-md": ["Manrope"],
+                      "headline-md": ["Manrope"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+            .animate-in {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
+            @keyframes fade-in-up {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-up {
+                animation: fade-in-up 0.8s ease-out forwards;
+            }
+        </style></head>
+<body class="bg-background text-on-background font-body-md">
+<!-- 1. TOP NAVIGATION BAR -->
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-outline-variant/30">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-extrabold text-primary tracking-tight">CMO LOGISTICS</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-secondary font-bold border-b-2 border-secondary pb-1" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Import</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Export</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Contact</a>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all shadow-sm">
+                Request Quote
+            </button>
+</nav>
+</header>
+<main>
+<!-- 2. HERO SECTION -->
+<section class="relative h-[85vh] min-h-[600px] flex items-center overflow-hidden opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqZmJmQeb5lk0uziZbXC4xC-6DM9H3pSpm54RY8ekgz9nRSc1mH_NrVbIragEl_pMYBRN72ENk_9Khd9q3cZikH5Q-6OP90u2gqzqWULCrcotqnI-L9Fh8dB9nrx_8rk5Jk0-0Bv64B4pqBmeVBIfg33_tL3SsVNaaqFuYM40yLFgF4YeDw3ys7ca2zJOTs39lGmFrQZuB4OMWCec53V5khOrWyDfy8VgTDAICgn866Hu31wv1tOAoV3pRA_GRi15yIN_d_A8C7A">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-white mb-6 animate-fade-in-up">
+                        Trusted Global Logistics &amp; Export Solutions
+                    </h1>
+<p class="font-body-lg text-body-lg text-white/80 mb-10">
+                        Seamlessly connecting continents with precision, speed, and absolute reliability. Apex handles the complexity so you can focus on your growth.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:scale-105 transition-transform">
+                            Start Shipping
+                        </button>
+<button class="border-2 border-white text-white px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-white/10 transition-colors">
+                            Our Network
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. FEATURE HIGHLIGHT STRIP -->
+<section class="bg-primary py-12 relative z-20 opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Feature 1 -->
+<div class="flex items-center gap-4 group cursor-default transition-transform duration-300 hover:-translate-y-1">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/20 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="speed" data-weight="fill">speed</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Fast Delivery</h4>
+<p class="text-xs text-white/60">Optimized routes daily</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex items-center gap-4 group cursor-default transition-transform duration-300 hover:-translate-y-1">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/20 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="verified" data-weight="fill">verified</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Best Quality</h4>
+<p class="text-xs text-white/60">Elite cargo handling</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex items-center gap-4 group cursor-default transition-transform duration-300 hover:-translate-y-1">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/20 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="public" data-weight="fill">public</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Worldwide Shipping</h4>
+<p class="text-xs text-white/60">Over 150+ countries</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="flex items-center gap-4 group cursor-default transition-transform duration-300 hover:-translate-y-1">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/20 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="security" data-weight="fill">security</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Secure Logistics</h4>
+<p class="text-xs text-white/60">Real-time tracking</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. ABOUT SECTION -->
+<section class="py-section-gap opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="text-secondary font-label-md tracking-widest uppercase mb-4 block">Our Legacy</span>
+<h2 class="font-headline-lg text-headline-lg mb-6">Why Choose CMO for Your Logistics Strategy?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        With over two decades of experience, we have built a reputation for overcoming the most complex supply chain challenges. Our commitment to innovation and client success is what sets us apart in a fast-paced global market.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<h5 class="font-label-md text-label-md">Real-Time Visibility</h5>
+<p class="text-sm text-on-surface-variant">Proprietary tracking technology for end-to-end transparency.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<h5 class="font-label-md text-label-md">Global Compliance</h5>
+<p class="text-sm text-on-surface-variant">Expert handling of international customs and documentation.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<h5 class="font-label-md text-label-md">Sustainable Solutions</h5>
+<p class="text-sm text-on-surface-variant">Commitment to reducing carbon footprints through route optimization.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary/5 rounded-2xl transition-all group-hover:inset-0"></div>
+<img alt="" class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEzBx8UuRc67r586tW3ewcgzYpoZo7Ukkw0kKH7DkLHewdubUK1dKSsmWrsc-x8J9qq59N27qJbIklTo6MqL2kltbXir-3WDUdhcJXj4GafcH1VT5la1HbkeoJtSSeTeS5_9UNb8dYpwuAU-MVjEB6OauntmFNJCBZNVT-OSvK6HFYibeXLIqcZuF6tS9W5fOG7q9D_ZiU1jg6RtWuA93tkK2XLCVv8G2zF-BLaSEP7deFYprJtuJd_SqIqXkZZzlV3qKbEvJ-Ww">
+</div>
+</div>
+</section>
+<!-- 5. SERVICES SECTION -->
+<section class="py-section-gap bg-surface-container-low opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center mb-16">
+<span class="text-secondary font-label-md tracking-widest uppercase mb-4 block">Service Excellence</span>
+<h2 class="font-headline-lg text-headline-lg">Our Core Expertise</h2>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="sailing">sailing</span>
+<h3 class="font-headline-md text-headline-md mb-4">Freight Forwarding</h3>
+<p class="text-on-surface-variant mb-6">Expert sea, air, and land freight solutions tailored to your timeline and budget requirements.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="inventory_2">inventory_2</span>
+<h3 class="font-headline-md text-headline-md mb-4">Cargo Management</h3>
+<p class="text-on-surface-variant mb-6">Precision handling for oversized, sensitive, or high-value cargo across international borders.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="warehouse">warehouse</span>
+<h3 class="font-headline-md text-headline-md mb-4">Warehousing</h3>
+<p class="text-on-surface-variant mb-6">State-of-the-art climate-controlled storage with 24/7 monitoring and inventory management.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="account_tree">account_tree</span>
+<h3 class="font-headline-md text-headline-md mb-4">Supply Chain</h3>
+<p class="text-on-surface-variant mb-6">Integrated supply chain consulting to optimize every node of your distribution network.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Service Card 5 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="input">input</span>
+<h3 class="font-headline-md text-headline-md mb-4">Import Services</h3>
+<p class="text-on-surface-variant mb-6">Streamlined entry procedures and duty management to get your goods into markets faster.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Service Card 6 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-xl transition-all group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="output">output</span>
+<h3 class="font-headline-md text-headline-md mb-4">Export Services</h3>
+<p class="text-on-surface-variant mb-6">Global reach for local products with comprehensive export compliance and global logistics.</p>
+<a class="text-secondary font-label-md inline-flex items-center group-hover:gap-2 transition-all" href="#">Learn More <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 6. STATS & QUOTE -->
+<section class="py-12 bg-secondary opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-wrap justify-between items-center text-white text-center gap-8">
+<div class="flex-1 min-w-[150px]">
+<p class="font-display-lg text-4xl lg:text-5xl font-extrabold mb-2">320+</p>
+<p class="font-label-md uppercase opacity-80">Global Clients</p>
+</div>
+<div class="flex-1 min-w-[150px]">
+<p class="font-display-lg text-4xl lg:text-5xl font-extrabold mb-2">150+</p>
+<p class="font-label-md uppercase opacity-80">Countries Served</p>
+</div>
+<div class="flex-1 min-w-[150px]">
+<p class="font-display-lg text-4xl lg:text-5xl font-extrabold mb-2">25+</p>
+<p class="font-label-md uppercase opacity-80">Warehouses</p>
+</div>
+<div class="flex-1 min-w-[150px]">
+<p class="font-display-lg text-4xl lg:text-5xl font-extrabold mb-2">20+</p>
+<p class="font-label-md uppercase opacity-80">Years Excellence</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap relative opacity-0 transition-all duration-1000 translate-y-8 animate-in">
+<div class="absolute inset-0 bg-primary/5 -z-10"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-display-lg text-4xl lg:text-5xl mb-6">Ready to scale your global reach?</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">
+                        Our logistics specialists are standing by to design a custom solution for your specific requirements. Get a transparent, obligation-free quote today.
+                    </p>
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<p class="font-label-md">24/7 Expert Support</p>
+<p class="text-sm text-on-surface-variant">Talk to a human specialist anytime.</p>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="bg-white/40 backdrop-blur-xl border border-white/60 p-10 rounded-3xl shadow-2xl relative">
+<h3 class="font-headline-md mb-8">Get a Custom Quote</h3>
+<form class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-on-surface-variant">Full Name</label>
+<input class="w-full bg-white/50 border-outline-variant/30 rounded-lg p-3 focus:ring-secondary focus:border-secondary transition-all" placeholder="John Doe" type="text">
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-on-surface-variant">Email</label>
+<input class="w-full bg-white/50 border-outline-variant/30 rounded-lg p-3 focus:ring-secondary focus:border-secondary transition-all" placeholder="john@company.com" type="email">
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-on-surface-variant">Required Service</label>
+<select class="w-full bg-white/50 border-outline-variant/30 rounded-lg p-3 focus:ring-secondary focus:border-secondary transition-all">
+<option>Ocean Freight</option>
+<option>Air Cargo</option>
+<option>Warehousing</option>
+<option>Import/Export</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-on-surface-variant">Message</label>
+<textarea class="w-full bg-white/50 border-outline-variant/30 rounded-lg p-3 focus:ring-secondary focus:border-secondary transition-all" placeholder="Tell us about your requirements..." rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-secondary transition-all shadow-lg active:scale-[0.98]" type="submit">
+                                Send Request
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. FOOTER -->
+<footer class="bg-primary text-on-primary py-section-gap">
+<div class="w-full px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="space-y-6">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">CMO LOGISTICS</span>
+<p class="text-sm opacity-70 leading-relaxed">
+                    Connecting global commerce through intelligent logistics, world-class infrastructure, and uncompromising reliability since 2004.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-white mb-6 uppercase tracking-wider">Services</h4>
+<ul class="space-y-3 text-sm opacity-70">
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Ocean Freight</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Air Freight</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Surface Transport</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Customs Clearance</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Warehousing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white mb-6 uppercase tracking-wider">Company</h4>
+<ul class="space-y-3 text-sm opacity-70">
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Our Story</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Global Network</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Carrier Portal</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Tracking</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white mb-6 uppercase tracking-wider">Compliance</h4>
+<ul class="space-y-3 text-sm opacity-70">
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Quality Assurance</a></li>
+<li class=""><a class="hover:text-secondary transition-colors" href="#">Sustainability Report</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-50">
+<p class="">© 2026 CMO Logistics Inc. All rights reserved.</p>
+<div class="flex gap-8">
+<span class="">ISO 9001:2015 Certified</span>
+<span class="">Authorized Economic Operator</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Add reveal classes to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('opacity-0', 'transition-all', 'duration-1000', 'translate-y-8');
+            observer.observe(section);
+        });
+
+        // Add custom style for animate-in
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .animate-in {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
+            @keyframes fade-in-up {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-up {
+                animation: fade-in-up 0.8s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+
+</body></html>
